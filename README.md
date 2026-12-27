@@ -20,3 +20,4 @@ https://raw.githubusercontent.com/shcqiu/Loon-Config/main/Loon.conf
 - `[General]` / `[Rule]` / `[Remote Rule]` / `[Plugin]` / `[Mitm]` 等其他部分原样用 loon.lcf（kelee 规则集 + 可莉去广告插件等）。
 - loon.lcf 里指向旧策略组的规则已改指向 dqzboy 策略组：Google/GitHub/Telegram/YouTube/Twitter/AI 分别指向同名服务组（AI → 人工智能），TikTok 保留原指向改走新加坡时延优选，Instagram/Global/Mosavi/FINAL 原指向故障转移改走策略选择。
 - AI 原固定新加坡，现在走人工智能组（默认跟随策略选择）；想固定新加坡就在 App 里把人工智能组切到新加坡时延优选。
+- 2026-12-27 晚追加：PCDN 拦截 + Unbreak 规则修正；Netflix/Disney+/Spotify/Facebook/PayPal/Reddit/Discord/微软/哔哩哔哩/新浪微博 服务规则（blackmatrix7）补齐策略组指向，Apple 改走苹果服务组；`[General]` 加 `hijack-dns = *:53`；`[Plugin]` 加 Sub-Store、Script-Hub 两个工具插件。国外媒体/国内媒体/游戏平台三组仍无规则指向（dqzboy 原配置里综合媒体规则也是注释禁用的）。
