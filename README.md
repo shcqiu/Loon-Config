@@ -1,6 +1,6 @@
 # Loon-Config
 
-自用 Loon 配置：策略组用 [dqzboy/Loon_Surge_Rule](https://github.com/dqzboy/Loon_Surge_Rule) 的 Loon 配置，其他部分移植自 [eulac-dev/Proxy](https://github.com/eulac-dev/Proxy) 的 QuantumultX 配置。
+自用 Loon 配置：策略组用 [dqzboy/Loon_Surge_Rule](https://github.com/dqzboy/Loon_Surge_Rule) 的 Loon 配置，其他部分用 [eulac-dev/Proxy](https://github.com/eulac-dev/Proxy) 的 `Loon/config/loon.lcf`。
 
 ## 导入
 
@@ -17,7 +17,6 @@ https://raw.githubusercontent.com/shcqiu/Loon-Config/main/Loon.conf
 ## 内容说明
 
 - `[Remote Filter]` + `[Proxy Group]`：dqzboy 的策略组原样保留（策略选择、全部节点、各服务组、各地区时延优选，共 38 组）。
-- QX 的 `[rewrite_remote]` 是 QuantumultX 语法，不能直接用于 Loon；去广告改用 fmz200 的 `blockAds.plugin`。
-- QX 的 PanVod 网盘直连、本地分流（苹果更新拦截、wogg、Mosavi 等）、指定域名 DNS、MITM 排除主机名已转换进 `[Rule]` / `[Host]` / `[Mitm]`；PanVod 为 2026-12-26 快照，不自动更新。
-- QX 里 AI / TikTok 固定走新加坡；本配置按 dqzboy 策略走「人工智能」组 /「策略选择」，想固定新加坡就在 App 里把对应组切到「新加坡时延优选」。
-- 新增 PCDN 拦截，并排在规则修正（Unbreak）之前，避免 bilivideo 直连覆盖 PCDN 拦截。
+- `[General]` / `[Rule]` / `[Remote Rule]` / `[Plugin]` / `[Mitm]` 等其他部分原样用 loon.lcf（kelee 规则集 + 可莉去广告插件等）。
+- loon.lcf 里指向旧策略组的规则已改指向 dqzboy 策略组：Google/GitHub/Telegram/YouTube/Twitter/AI 分别指向同名服务组（AI → 人工智能），TikTok 保留原指向改走新加坡时延优选，Instagram/Global/Mosavi/FINAL 原指向故障转移改走策略选择。
+- AI 原固定新加坡，现在走人工智能组（默认跟随策略选择）；想固定新加坡就在 App 里把人工智能组切到新加坡时延优选。
